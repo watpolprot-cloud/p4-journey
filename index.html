@@ -164,6 +164,10 @@ a{color:var(--cyan)}
 .tries{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:12.5px}
 .try{border:1px solid var(--line2);padding:0 7px;font-family:"Chakra Petch";color:#b8c3d8}
 .try.ok{border-color:var(--green);color:var(--green)}
+.qrevs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.qrev{display:inline-block;font-family:"Chakra Petch";font-weight:700;font-size:13px;letter-spacing:.5px;border:1px solid var(--amber);padding:4px 12px;background:rgba(255,176,32,.10);color:var(--amber);text-decoration:none}
+.qrev:hover{background:rgba(255,176,32,.25)}
+.qrev .nw{white-space:nowrap}
 .score-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sc{border:1px solid var(--line);padding:10px;background:var(--bg2)}
 .sc .big{font-family:"Chakra Petch";font-weight:700;font-size:30px;line-height:1.1}
@@ -919,7 +923,10 @@ function renderProfile(D){
     const tr=tries.length?tries.map((t,i)=>`<span class="try ${t>=EXAM_PASS?"ok":""}">รอบ ${i+1}: ${esc(t)}/5</span>`).join('<span class="muted">&rarr;</span>'):`<span class="muted">สอบ${esc(qz.when)}</span>`;
     const extra=st==="fixed"&&(r.via==="remedial"||r.via==="sheet")?`<div class="muted">แก้ผ่านด้วยใบงานซ่อม 4 หน้า (ครบและถูกทุกข้อ)</div>`:st==="fix"?`<div class="muted">ส่วนสอบต้องได้ 2.5/5 ขึ้นไป: สอบใหม่นอกเวลา (ชุด B/C ไม่จำกัดครั้ง) หรือทำใบงานซ่อม 4 หน้าให้ครบและถูกทุกข้อ แก้ได้ถึงวันก่อนตัดสินผล</div>`:"";
     const sum=wp==null&&ep==null?"":`<div class="muted">รวม Quiz นี้ <b class="num">${(wp||0)+(ep||0)}</b> / 10</div>`;
-    return `<div class="q ${st}"><div class="stamp">${stamp[st]}</div><div><h3>${esc(qz.name)}</h3><div class="tries"><b>งาน</b> ${wl}</div><div class="tries"><b>สอบ</b> ${tr}</div>${extra}${sum}</div></div>`;
+    // ลิงก์ PDF ร่องรอยการตรวจรายคน (Google Drive ของครู) อยู่ในข้อมูลที่เข้ารหัส เห็นเฉพาะเจ้าของรหัส
+    const rl=(Array.isArray(r.review)?r.review:[]).filter(f=>/^https:\/\/drive\.google\.com\//.test(f.u||""));
+    const rv=rl.length?`<div class="qrevs">${rl.map(f=>`<a class="qrev" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">ดูร่องรอยการตรวจ <span class="nw">${f.k?esc(f.k)+" ":""}(PDF)</span></a>`).join("")}<span class="muted">ครูขีดถูก/ผิดและเขียนวิธีที่ถูกไว้ในกระดาษของเรา</span></div>`:"";
+    return `<div class="q ${st}"><div class="stamp">${stamp[st]}</div><div><h3>${esc(qz.name)}</h3><div class="tries"><b>งาน</b> ${wl}</div><div class="tries"><b>สอบ</b> ${tr}</div>${rv}${extra}${sum}</div></div>`;
   }).join("");
 
   // score
