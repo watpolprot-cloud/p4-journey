@@ -446,7 +446,7 @@ body[data-view="squad"] #squadCta{display:none!important}
         <div class="sec-title"><div class="sec-num">SQ</div><h2>อ่านตารางนี้อย่างไร</h2></div>
         <ul class="list">
           <li>แต่ละแถวคือ 1 เลขที่ของห้อง แต่ละช่องคือใบงาน 1 ชิ้น ไม่มีชื่อและไม่มีคะแนน</li>
-          <li>แสดงเฉพาะใบงานที่ครูตรวจของห้องนั้นแล้ว ไม่แสดง Quick Check และใบงานเสริม</li>
+          <li>แสดงใบงานทุกชิ้นที่ห้องนั้นต้องส่งถึงตอนนี้ ไม่แสดง Quick Check และใบงานเสริม</li>
           <li><b>ค้างรวม</b> คือจำนวนใบงานที่ยังไม่ส่งหรือยังไม่ครบ <span class="nw">นับทุกช่วง Quiz</span></li>
           <li>ส่งแล้วแต่ยังขึ้นว่าค้าง แปลว่าใบงานนั้นยังรอตรวจ จะขึ้นในการอัปเดตครั้งถัดไป ถ้านานเกินไป<span class="nw">ให้แจ้งครูต้น</span></li>
         </ul>
@@ -654,7 +654,7 @@ function renderSquad(){
       return `<td class="c ${c}" title="เลขที่ ${esc(row.no)} · ใบงานที่ ${t.n}: ${SQ_FULL[c]}"><span>${SQ_LABEL[c]}</span></td>`}).join("")}<td class="tot ${ow?"bad":"ok"}" title="ค้างรวมทุกช่วง ${ow} ชิ้น">${ow||"ครบ"}</td></tr>`}).join("");
   $("sqBody").innerHTML=`<div class="card sq-card">
     <div class="sq-stats">
-      <div class="sq-stat"><b>${T.length}<small>ชิ้น</small></b><span>ใบงานที่ครู<span class="nw">ตรวจแล้ว</span></span></div>
+      <div class="sq-stat"><b>${T.length}<small>ชิ้น</small></b><span>ใบงานที่<span class="nw">ต้องส่ง</span></span></div>
       <div class="sq-stat"><b>${done}<small>/${n}</small></b><span>คนที่<span class="nw">ส่งครบ</span><span class="nw">ทุกชิ้น</span></span></div>
       <div class="sq-stat"><b>${n-done}<small>คน</small></b><span><span class="nw">ยังค้าง</span><span class="nw">อย่างน้อย</span> <span class="nw">1 ชิ้น</span></span></div>
     </div>
@@ -662,7 +662,7 @@ function renderSquad(){
     ${tools}
     ${rows.length?`<div class="sq-wrap" id="sqWrap"><table class="sq"><caption class="sr">${esc(r.room)} ${esc(r.name)} · สถานะส่งใบงานรายเลขที่ · ช่วง Quiz ${P[0]}</caption><thead>${hrow("")}</thead><tbody>${body}</tbody></table></div>
     <div class="sq-scroll" id="sqHint" hidden>เลื่อนตารางไปทางขวาเพื่อดูใบงานที่เหลือ</div>`
-    :`<div class="sq-empty">ทุกคนใน ${esc(r.room)} ส่งใบงานที่ตรวจแล้วครบทุกชิ้น</div>`}
+    :`<div class="sq-empty">ทุกคนใน ${esc(r.room)} ส่งใบงานครบทุกชิ้น</div>`}
     <div class="sq-legend"><span class="lg"><i class="o">ส่ง</i>ส่งแล้ว</span><span class="lg"><i class="i">ไม่ครบ</i>ส่งแล้วแต่ยังทำไม่ครบ</span><span class="lg"><i class="m">ค้าง</i>ยังไม่ส่ง</span></div>
     ${me!=null?`<div class="muted">แถวที่ไฮไลต์คือเลขที่ของคุณ (จำจากการเข้าสู่ระบบในเครื่องนี้)</div>`:""}
     ${upd}</div>`;
