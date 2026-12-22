@@ -23,7 +23,7 @@ window.P4_TEAMS = {
       "room": "ม.5/4",
       "name": "TEAM VOLTA",
       "members": 40,
-      "work": 10.5,
+      "work": 11.4,
       "score": 44.6
     }
   ]
