@@ -15,7 +15,7 @@ window.P4_TEAMS = {
       "room": "ม.5/2",
       "name": "TEAM COULOMB",
       "members": 28,
-      "work": 8.5,
+      "work": 16.5,
       "score": 34.0
     },
     {
