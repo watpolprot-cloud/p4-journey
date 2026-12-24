@@ -8,14 +8,14 @@ window.P4_TEAMS = {
     "work": 50,
     "score": 50
   },
-  "basis": "ม.5/2: งาน 8 ชิ้น · Quiz 1 | ม.5/4: งาน 11 ชิ้น · Quiz 1",
+  "basis": "ม.5/2: งาน 9 ชิ้น · Quiz 1 | ม.5/4: งาน 11 ชิ้น · Quiz 1",
   "teams": [
     {
       "key": "coulomb",
       "room": "ม.5/2",
       "name": "TEAM COULOMB",
       "members": 28,
-      "work": 18.3,
+      "work": 16.7,
       "score": 34.0
     },
     {
