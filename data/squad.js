@@ -2,7 +2,7 @@
    s = สถานะเรียงตาม tasks: o ส่งแล้ว · i ส่งแล้วแต่ยังไม่ครบ · m ยังไม่ส่ง
    ไม่มีชื่อ ไม่มีเลขประจำตัว ไม่มีคะแนน ไม่มี Quick Check · แสดงใบงานที่ครูกำหนดให้ส่งของห้องนั้น */
 window.P4_SQUAD = {
-  "updated": "23 ธ.ค. 2569",
+  "updated": "24 ธ.ค. 2569",
   "rooms": [
     {"room": "ม.5/2", "key": "coulomb", "name": "TEAM COULOMB", "members": 28,
      "tasks": [
@@ -41,9 +41,9 @@ window.P4_SQUAD = {
       {"no": 23, "s": "mmmommmm"},
       {"no": 24, "s": "mmmmmmmm"},
       {"no": 25, "s": "mmmmmmmm"},
-      {"no": 26, "s": "oooommom"},
+      {"no": 26, "s": "oooommoo"},
       {"no": 27, "s": "mmmommmm"},
-      {"no": 28, "s": "mmmommmm"}
+      {"no": 28, "s": "oooommmm"}
      ]},
     {"room": "ม.5/4", "key": "volta", "name": "TEAM VOLTA", "members": 40,
      "tasks": [

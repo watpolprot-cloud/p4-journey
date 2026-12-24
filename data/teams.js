@@ -2,7 +2,7 @@
    work = % ส่งงานเฉลี่ยของห้อง · score = % คะแนนสอบเฉลี่ยของห้องเทียบคะแนนเต็มที่สอบไปแล้ว
    ถ้าแก้มือ ให้แก้ตัวเลข work / score ได้ แต่รัน build_vault.py ครั้งถัดไปจะคำนวณทับ */
 window.P4_TEAMS = {
-  "updated": "23 ธ.ค. 2569",
+  "updated": "24 ธ.ค. 2569",
   "started": true,
   "weights": {
     "work": 50,
@@ -15,7 +15,7 @@ window.P4_TEAMS = {
       "room": "ม.5/2",
       "name": "TEAM COULOMB",
       "members": 28,
-      "work": 16.5,
+      "work": 18.3,
       "score": 34.0
     },
     {
