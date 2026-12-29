@@ -174,6 +174,14 @@ a{color:var(--cyan)}
 .sc .of{font-size:12px;color:var(--muted)}
 .sc .bar{height:4px;margin-top:8px;background:#1b2436}
 .sc .bar i{display:block;height:100%}
+.slots{margin-top:12px;border-top:1px solid var(--line)}
+.slot{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.slot .sn{font-size:14.5px}.slot .sn b{font-family:"Chakra Petch"}
+.slot .sv{font-family:"Chakra Petch";font-weight:700;font-size:18px;white-space:nowrap}
+.slot .sv small{font-size:12.5px;color:var(--muted);font-weight:600}
+.slot .sd{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.slot.head{padding:10px 2px 4px;border-bottom:0}.slot.head .sn{font-family:"Chakra Petch";font-weight:600;font-size:12.5px;letter-spacing:1px;color:var(--cyan)}
+.slot.ws .sn b{color:var(--amber)}
 @media(max-width:520px){.score-row{grid-template-columns:repeat(2,1fr)}}
 .mission{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px 12px;background:var(--bg2);margin-bottom:8px}
 .mission .ico{width:42px;height:42px;border:1px solid;display:grid;place-items:center;font-family:"Chakra Petch";font-weight:700;font-size:13px;flex:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
@@ -456,7 +464,7 @@ body[data-view="squad"] #squadCta{display:none!important}
         <ul class="list">
           <li>ใบงานที่ยังไม่ส่ง ส่งย้อนหลังได้ถึงวันก่อนตัดสินผล <span class="nw">ถูกผิดไม่เป็นไร</span> <span class="nw">ขอให้ทำครบทุกข้อ</span></li>
           <li>ขึ้นว่า "ไม่ครบ" คือส่งแล้วแต่ยังทำไม่ครบ ให้ทำส่วนที่ขาดแล้วส่งใหม่</li>
-          <li>ใบงานแต่ละช่วงเป็นคะแนนงาน 5 คะแนนของ Quiz ช่วงนั้น ส่งครบได้เต็ม</li>
+          <li>คะแนนใบงานแยกจาก Quiz แล้ว: ใบงานที่ <span class="nw">1–12</span>, <span class="nw">13–16</span> และ <span class="nw">17–30</span> ช่วงละ 10 คะแนน ส่งครบได้เต็ม</li>
           <li>เห็นเพื่อนค้าง ช่วยกันเตือน ทีมไหนส่งครบมาก เกจ CORE CHARGE ก็ขึ้นเร็ว</li>
         </ul>
       </div>
@@ -541,7 +549,10 @@ body[data-view="squad"] #squadCta{display:none!important}
           <div class="card">
             <div class="sec-title"><div class="sec-num">04</div><h2>คะแนนสะสม</h2></div>
             <div class="score-row" id="scoreRow"></div>
-            <div class="muted" style="margin-top:8px">รวมตอนนี้ <b id="scoreTotal" class="num"></b> · Quiz ครั้งละ 10 = งาน 5 (ส่งใบงานทุกคาบครบ ถูกผิดไม่เป็นไร ส่งไม่ครบได้ตามสัดส่วน · Quick Check ไม่นับคะแนน) + สอบ 5 (ได้ 2.5 ขึ้นไปได้เต็ม 5 ยังไม่ถึงแก้ได้ด้วยการสอบใหม่หรือใบงานซ่อม 4 หน้า) ส่งงานย้อนหลังและแก้ได้ถึงวันก่อนตัดสินผล</div>
+            <div class="slots" id="slotList"></div>
+            <div class="muted" style="margin-top:8px">รวมตอนนี้ <b id="scoreTotal" class="num"></b></div>
+            <div class="muted" style="margin-top:6px"><b>Quiz</b> ครั้งละ 10 คิดจากการสอบอย่างเดียว ได้ 5 ขึ้นไปได้เต็ม 10 ยังไม่ถึงแก้ได้ด้วยการสอบใหม่หรือใบงานซ่อม แก้ผ่านแล้วได้เต็ม 10 เหมือนกัน</div>
+            <div class="muted" style="margin-top:6px"><b>ใบงาน</b> ช่วงละ 10 คิดจากจำนวนใบที่ส่ง ถูกผิดไม่เป็นไร ขอให้ทำครบ ส่งย้อนหลังได้ถึงวันก่อนตัดสินผล (Quick Check ไม่นับคะแนน)</div>
           </div>
           <div class="card" style="margin-top:22px">
             <div class="sec-title"><div class="sec-num">05</div><h2>ภารกิจแนะนำ</h2></div>
@@ -814,12 +825,27 @@ const QUIZZES=[
   {k:"2",name:"Quiz 2 · ประจุและคูลอมบ์",when:"สัปดาห์ที่ 6",plans:"แผนที่ 9–12"},
   {k:"3",name:"Quiz 3 · สนามไฟฟ้า",when:"สัปดาห์ที่ 8",plans:"แผนที่ 13–16"},
   {k:"4",name:"Quiz 4 · ศักย์ไฟฟ้า ตัวเก็บประจุ",when:"สัปดาห์ที่ 13",plans:"แผนที่ 17–24"},
-  {k:"5",name:"Quiz 5 · วงจรไฟฟ้า",when:"สัปดาห์ที่ 16",plans:"แผนที่ 25–30"},
-  {k:"6",name:"Quiz 6 · emf พลังงาน การต่อเซลล์",when:"สัปดาห์ที่ 18",plans:"แผนที่ 31–36"}
+  {k:"5",name:"Quiz 5 · วงจรไฟฟ้า",when:"สัปดาห์ที่ 16",plans:"แผนที่ 25–30"}
 ];
-/* Quiz ครั้งละ 10 = ส่วนงาน 5 (ส่งใบงานของช่วงนั้น ตามสัดส่วน ปัดทีละ 0.5 · Quick Check ไม่นับ ครูกำหนด 2 พ.ย. 2569) + ส่วนสอบ 5 (ได้ 2.5 ขึ้นไปได้เต็ม 5) */
+/* เกณฑ์คะแนน (ครูกำหนด 29 ธ.ค. 2569 · ไฟล์ 01 หัวข้อ 3): แยก Quiz กับใบงาน ไม่มีสอบกลางภาค ไม่มี Quiz 6 · ช่องตรงกับ PROT CARE
+   Quiz ช่องละ 10 จากการสอบอย่างเดียว: tries ในข้อมูลรายคนเป็นคะแนนดิบเต็ม 5 จึงคูณ 2 · ได้ครึ่งขึ้นไปหรือแก้ผ่าน = 10 · ยังไม่ผ่านแสดงคะแนนจริงปัดเป็นจำนวนเต็ม ไม่เกิน 4
+   ใบงานช่องละ 10 = ใบที่ส่ง ÷ ใบทั้งหมดของช่วง × 10 ปัดเป็นจำนวนเต็ม (total = จำนวนใบงานของช่วง แก้ที่นี่ถ้าครูตัดใบงาน) */
 const EXAM_PASS=2.5;
-const workPts=w=>{const due=+((w||{}).due)||0,sent=Math.min(+((w||{}).sent)||0,due);return due?Math.round(sent/due*5*2)/2:null};
+const toTen=t=>Math.round(t*20)/10;
+const WORKSETS=[
+  {k:"W1",name:"ใบงานที่ 1–12",qs:["1","2"],total:12},
+  {k:"W2",name:"ใบงานที่ 13–16",qs:["3"],total:4},
+  {k:"W3",name:"ใบงานที่ 17–30",qs:["4","5"],total:14}
+];
+const PARTS=[
+  {k:"ระหว่างภาค ครั้งที่ 1",slots:["1","2","W1"],max:30},
+  {k:"ระหว่างภาค ครั้งที่ 2",slots:["3","W2"],max:20},
+  {k:"ระหว่างภาค ครั้งที่ 3",slots:["4","5","W3"],max:30},
+  {k:"ปลายภาค",slots:["F"],max:20}
+];
+const workSum=(Q,ws)=>{const w=ws.qs.map(k=>(Q[k]||{}).work).filter(Boolean);if(!w.length)return null;
+  const due=w.reduce((a,x)=>a+(+x.due||0),0),sent=Math.min(ws.total,w.reduce((a,x)=>a+Math.min(+x.sent||0,+x.due||0),0));
+  return due?{due,sent,pts:Math.round(sent/ws.total*10)}:null};
 const BADGES=[
   {n:"ด่านแรกผ่าน",d:"ผ่าน Quiz แรก",t:"1",c:"#3ddc97"},
   {n:"ไม่ยอมแพ้",d:"สอบแก้จนผ่าน",t:"3x",c:"#ff8a3d"},
@@ -913,28 +939,30 @@ function renderProfile(D){
   showUnit(0);
 
   // quizzes
-  const stamp={pass:"CLEARED<br>สอบผ่าน 5/5",fixed:"RECOVERED<br>แก้ผ่าน 5/5",fix:"PENDING<br>สอบรอแก้",wait:"UPCOMING<br>ยังไม่สอบ"};
+  const stamp={pass:"CLEARED<br>ผ่าน 10/10",fixed:"RECOVERED<br>แก้ผ่าน 10/10",fix:"PENDING<br>สอบรอแก้",wait:"UPCOMING<br>ยังไม่สอบ"};
   const Q=D.quizzes||{};
-  const examPts=r=>{const s=quizState(r);return s==="pass"||s==="fixed"?5:(s==="fix"?0:null)};
+  const examPts=r=>{const s=quizState(r),t=(r||{}).tries||[];return s==="pass"||s==="fixed"?10:(s==="fix"?Math.min(4,Math.round(Math.max(...t)*2)):null)};
   $("quizList").innerHTML=QUIZZES.map(qz=>{
-    const r=Q[qz.k]||{},st=quizState(r),tries=r.tries||[],w=r.work||null,wp=workPts(w),ep=examPts(r);
-    const wl=wp==null?`<span class="muted">ส่งใบงานของ${esc(qz.plans)} ครบได้ 5 (ถูกผิดไม่เป็นไร)</span>`
-      :`<span class="try ${wp>=5?"ok":""}">ส่งแล้ว ${esc(Math.min(+w.sent||0,+w.due||0))}/${esc(w.due)} ชิ้น = ${wp}/5</span>`;
-    const tr=tries.length?tries.map((t,i)=>`<span class="try ${t>=EXAM_PASS?"ok":""}">รอบ ${i+1}: ${esc(t)}/5</span>`).join('<span class="muted">&rarr;</span>'):`<span class="muted">สอบ${esc(qz.when)}</span>`;
-    const extra=st==="fixed"&&(r.via==="remedial"||r.via==="sheet")?`<div class="muted">แก้ผ่านด้วยใบงานซ่อม 4 หน้า (ครบและถูกทุกข้อ)</div>`:st==="fix"?`<div class="muted">ส่วนสอบต้องได้ 2.5/5 ขึ้นไป: สอบใหม่นอกเวลา (ชุด B/C ไม่จำกัดครั้ง) หรือทำใบงานซ่อม 4 หน้าให้ครบและถูกทุกข้อ แก้ได้ถึงวันก่อนตัดสินผล</div>`:"";
-    const sum=wp==null&&ep==null?"":`<div class="muted">รวม Quiz นี้ <b class="num">${(wp||0)+(ep||0)}</b> / 10</div>`;
+    const r=Q[qz.k]||{},st=quizState(r),tries=r.tries||[],ep=examPts(r);
+    const tr=tries.length?tries.map((t,i)=>`<span class="try ${t>=EXAM_PASS?"ok":""}">รอบ ${i+1}: ${esc(toTen(t))}/10</span>`).join('<span class="muted">&rarr;</span>'):`<span class="muted">ยังไม่มีผลสอบ · เนื้อหา${esc(qz.plans)}</span>`;
+    const extra=st==="fixed"&&(r.via==="remedial"||r.via==="sheet")?`<div class="muted">แก้ผ่านด้วยใบงานซ่อม ได้เต็ม 10</div>`:st==="fix"?`<div class="muted">ต้องได้ 5/10 ขึ้นไป: สอบใหม่นอกเวลา (ไม่จำกัดครั้ง) หรือทำใบงานซ่อม แก้ผ่านแล้วได้เต็ม 10 แก้ได้ถึงวันก่อนตัดสินผล</div>`:"";
+    const sum=ep==null?"":`<div class="muted">คะแนน Quiz นี้ตอนนี้ <b class="num">${ep}</b> / 10</div>`;
     // ลิงก์ PDF ร่องรอยการตรวจรายคน (Google Drive ของครู) อยู่ในข้อมูลที่เข้ารหัส เห็นเฉพาะเจ้าของรหัส
     const rl=(Array.isArray(r.review)?r.review:[]).filter(f=>/^https:\/\/drive\.google\.com\//.test(f.u||""));
     const rv=rl.length?`<div class="qrevs">${rl.map(f=>`<a class="qrev" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">ดูร่องรอยการตรวจ <span class="nw">${f.k?esc(f.k)+" ":""}(PDF)</span></a>`).join("")}<span class="muted">ครูขีดถูก/ผิดและเขียนวิธีที่ถูกไว้ในกระดาษของเรา</span></div>`:"";
-    return `<div class="q ${st}"><div class="stamp">${stamp[st]}</div><div><h3>${esc(qz.name)}</h3><div class="tries"><b>งาน</b> ${wl}</div><div class="tries"><b>สอบ</b> ${tr}</div>${rv}${extra}${sum}</div></div>`;
+    return `<div class="q ${st}"><div class="stamp">${stamp[st]}</div><div><h3>${esc(qz.name)}</h3><div class="tries"><b>สอบ</b> ${tr}</div>${rv}${extra}${sum}</div></div>`;
   }).join("");
 
   // score
-  const qpts=k=>{const r=Q[k]||{},wp=workPts(r.work),ep=examPts(r);return wp==null&&ep==null?null:(wp||0)+(ep||0)};
-  const sumQ=ks=>{const v=ks.map(qpts);return v.some(x=>x!==null)?v.reduce((a,b)=>a+(b||0),0):null};
-  const mid=D.midterm==null?null:(D.midterm.fixed&&D.midterm.raw<12?12:D.midterm.raw);
   const fin=D.final==null?null:D.final;
-  const S=[{k:"ก่อนกลางภาค",got:sumQ(["1","2","3"]),max:30},{k:"กลางภาค",got:mid,max:20},{k:"หลังกลางภาค",got:sumQ(["4","5","6"]),max:30},{k:"ปลายภาค",got:fin,max:20}];
+  const slotOf=k=>{
+    if(k==="F")return{name:"สอบปลายภาค",max:20,got:fin,d:"ปรนัย 4 ตัวเลือก ผ่าน PROT CARE แก้ไม่ได้"};
+    const ws=WORKSETS.find(w=>w.k===k);
+    if(ws){const w=workSum(Q,ws);return{name:ws.name,ws:1,max:10,got:w?w.pts:null,d:w?`ส่งแล้ว ${w.sent} จากทั้งหมด ${ws.total} ใบ (ถึงตอนนี้ต้องส่ง ${w.due} ใบ)`:"ยังไม่ถึงช่วงนี้"}}
+    const qz=QUIZZES.find(q=>q.k===k),r=Q[k]||{},st=quizState(r);
+    return{name:qz.name,max:10,got:examPts(r),d:{pass:"สอบผ่าน ได้เต็ม",fixed:"แก้ผ่าน ได้เต็ม",fix:"ยังไม่ถึงครึ่ง แก้ผ่านแล้วได้เต็ม 10",wait:"ยังไม่มีผลสอบ"}[st]}};
+  const S=PARTS.map(p=>{const sl=p.slots.map(slotOf);return{k:p.k,max:p.max,sl,got:sl.some(x=>x.got!=null)?sl.reduce((a,x)=>a+(+x.got||0),0):null}});
+  $("slotList").innerHTML=S.map(p=>`<div class="slot head"><div class="sn">${p.k}</div></div>`+p.sl.map(x=>`<div class="slot ${x.ws?"ws":""}"><div class="sn"><b>${esc(x.name)}</b></div><div class="sv">${x.got??"-"} <small>/ ${x.max}</small></div><div class="sd">${esc(x.d)}</div></div>`).join("")).join("");
   const cols=["#3ddc97","#35d0ff","#ffb020","#ff4d5e"];let tot=0,any=false;
   $("scoreRow").innerHTML=S.map((s,i)=>{if(s.got!=null){tot+=s.got;any=true}const w=s.got==null?0:s.got/s.max*100;
     return `<div class="sc"><div class="muted">${s.k}</div><div class="big">${s.got??"-"}</div><div class="of">จาก ${s.max}</div><div class="bar"><i style="width:${w}%;background:${cols[i]}"></i></div></div>`}).join("");
